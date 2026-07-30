@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alianza Multiesponsor | Experto en Humanismo y Bienestar | Hygeia Hub</title>
+    
+    <!-- Fonts: Manrope (Display) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons: Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#001e40",    // Navy Authority
+                        brandPrimary: "#001e40",
+                        secondary: "#00668a",  // Action Blue
+                        accent: "#45c5ff",      // Highlight
+                        surface: "#f7f9fb",
+                        "surface-low": "#f2f4f6",
+                        "surface-lowest": "#ffffff",
+                        "on-surface": "#191c1e",
+                        outline: "#737780",
+                        // Nuevos colores pastel para mecenazgo (elegancia y bienestar)
+                        platinoPastel: "#e0f2fe", // Icy pastel (sky-100)
+                        oroPastel: "#fef0c7",     // Warm pastel gold (amber-100)
+                        plataPastel: "#f3f4f6",   // Soft pastel silver (gray-100)
+                    },
+                    fontFamily: {
+                        headline: ["Manrope", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                    },
+                    letterSpacing: {
+                        ultra: "-0.02em",
+                        stately: "0.2em",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Forzado de tipografía corporativa */
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .font-headline { font-family: 'Manrope', sans-serif !important; }
+
+        /* Clases auxiliares para los modales y animaciones */
+        .modal-active { overflow: hidden; }
+        .modal { transition: opacity 0.3s ease, visibility 0.3s ease; opacity: 0; visibility: hidden; }
+        .modal.open { opacity: 1; visibility: visible; }
+        
+        .hero-gradient { background: linear-gradient(135deg, #001e40 0%, #003366 100%); }
+        .glass-nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        
+        /* Reveal Animations */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        /* Accordion */
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
+        .accordion-item.active .accordion-icon { transform: rotate(180deg); }
+        .accordion-item.active .accordion-content { border-top: 1px solid rgba(0,0,0,0.05); margin-top: 1rem; padding-top: 1rem; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+
+    <!-- Header / Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav border-b border-surface-low shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-6 h-24 lg:h-28 flex justify-between items-center transition-all">
+            <!-- Brand -->
+            <div class="flex items-center gap-4 md:gap-8">
+                <!-- Logo Hygeia -->
+                <img src="./logos/logo_hygeia.png" alt="Hygeia Logo" class="h-16 lg:h-20 w-auto" onerror="this.onerror=null; this.src='https://placehold.co/400x150/transparent/001e40?text=Hygeia'">
+                <!-- Logo MHI -->
+                <div class="hidden md:flex items-center border-l border-outline/30 pl-4 md:pl-8">
+                    <img src="./logos/logo_MHI.png" alt="Movimiento Hipocrático" class="h-14 lg:h-16 w-auto" onerror="this.onerror=null; this.src='https://placehold.co/400x150/transparent/001e40?text=MHI'">
+                </div>
+            </div>
+            
+            <!-- Links -->
+            <div class="hidden lg:flex items-center gap-10">
+                <a href="#proposito" class="text-sm font-semibold text-primary hover:text-secondary transition-colors uppercase tracking-widest text-[11px]">Propósito</a>
+                <a href="#programa" class="text-sm font-semibold text-primary hover:text-secondary transition-colors uppercase tracking-widest text-[11px]">Programa</a>
+                <a href="#avales" class="text-sm font-semibold text-primary hover:text-secondary transition-colors uppercase tracking-widest text-[11px]">Autoridad</a>
+                <a href="#alianza" class="text-sm font-semibold text-primary hover:text-secondary transition-colors uppercase tracking-widest text-[11px]">Patrocinio</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Section: Hero -->
+        <header class="hero-gradient relative min-h-screen flex items-center pt-28 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 relative z-10 w-full">
+                <div class="lg:col-span-8 space-y-10 reveal">
+                    <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 mb-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-white/90">Edición 2026 - Convocatoria Abierta</span>
+                    </div>
+                    
+                    <h1 class="flex flex-col gap-2 md:gap-4">
+                        <span class="text-xl md:text-2xl lg:text-3xl font-medium text-white/90 tracking-wide leading-snug max-w-4xl font-headline">
+                            Curso Experto en Humanismo y Bienestar Profesional en la Medicina del Siglo XXI:
+                        </span>
+                        <span class="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-[1.05] tracking-ultra text-balance mt-2 font-headline">
+                            Entre Hipócrates <br>
+                            <span class="text-accent italic font-medium">y el Algoritmo.</span>
+                        </span>
+                    </h1>
+                    
+                    <p class="text-lg md:text-2xl text-white/70 max-w-2xl font-body leading-relaxed text-balance">
+                        El Renacimiento Humanista de la Medicina. Una propuesta de vanguardia para redefinir la identidad del clínico en la era tecnológica.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+                        <div class="flex items-start gap-4 text-white/90">
+                            <span class="material-symbols-outlined text-accent">verified_user</span>
+                            <span class="text-xs font-semibold leading-snug">Excelencia técnica (29 ECTS) al servicio de la conexión humana.</span>
+                        </div>
+                        <div class="flex items-start gap-4 text-white/90">
+                            <span class="material-symbols-outlined text-accent">spa</span>
+                            <span class="text-xs font-semibold leading-snug">Prevención estratégica del Burnout y la fatiga por compasión.</span>
+                        </div>
+                        <div class="flex items-start gap-4 text-white/90">
+                            <span class="material-symbols-outlined text-accent">handshake</span>
+                            <span class="text-xs font-semibold leading-snug">Modelo Multiesponsor Independiente (Unrestricted Grant).</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-6 pt-6">
+                        <a href="#alianza" class="bg-accent text-primary border border-transparent px-8 py-4 rounded-md font-bold text-sm uppercase tracking-widest hover:bg-white hover:text-primary transition-all">
+                            Unirse a la Alianza
+                        </a>
+                        <a href="memoria.pdf" class="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-md font-bold text-sm uppercase tracking-widest hover:bg-white/20 transition-all">
+                            Descargar Memoria (PDF)
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Asymmetrical Typographic Block -->
+                <div class="hidden lg:flex lg:col-span-4 justify-end items-center relative">
+                    <div class="text-right flex flex-col items-end">
+                        <span class="text-[14vw] font-black text-white/5 leading-none select-none">HYGEIA</span>
+                        <div class="mt-[-4rem] p-8 border-r-4 border-accent bg-white/5 backdrop-blur-sm max-w-xs reveal" style="transition-delay: 0.3s;">
+                            <p class="text-white font-headline italic text-xl leading-relaxed opacity-90">
+                                "La medicina no es solo una ciencia, es un arte que requiere la mirada del alma."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <section class="bg-surface-low border-b border-outline/10 py-12">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="flex flex-col items-center text-center space-y-3 reveal">
+                        <span class="material-symbols-outlined text-secondary text-4xl">school</span>
+                        <div class="text-3xl font-extrabold text-primary font-headline">Título Propio</div>
+                        <div class="text-[10px] uppercase font-black tracking-widest text-outline">Certificación Universitaria</div>
+                    </div>
+                    <div class="flex flex-col items-center text-center space-y-3 reveal" style="transition-delay: 0.1s;">
+                        <span class="material-symbols-outlined text-secondary text-4xl">workspace_premium</span>
+                        <div class="text-3xl font-extrabold text-primary font-headline">29 ECTS</div>
+                        <div class="text-[10px] uppercase font-black tracking-widest text-outline">Créditos Europeos</div>
+                    </div>
+                    <div class="flex flex-col items-center text-center space-y-3 reveal" style="transition-delay: 0.2s;">
+                        <span class="material-symbols-outlined text-secondary text-4xl">timer</span>
+                        <div class="text-3xl font-extrabold text-primary font-headline">725 Horas</div>
+                        <div class="text-[10px] uppercase font-black tracking-widest text-outline">Carga Lectiva</div>
+                    </div>
+                    <div class="flex flex-col items-center text-center space-y-3 reveal" style="transition-delay: 0.3s;">
+                        <span class="material-symbols-outlined text-secondary text-4xl">groups</span>
+                        <div class="text-3xl font-extrabold text-primary font-headline">Limitado</div>
+                        <div class="text-[10px] uppercase font-black tracking-widest text-outline">Plazas Exclusivas (Máx 100)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: El Desafío (Paradoja) -->
+        <section id="proposito" class="min-h-screen flex items-center py-24 bg-surface-lowest">
+            <div class="max-w-4xl mx-auto px-6 space-y-12 text-center reveal w-full">
+                <div class="w-16 h-1.5 bg-secondary mx-auto mb-8"></div>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-primary leading-tight tracking-ultra font-headline">
+                    La Paradoja de la Modernidad: <br> Más Precisión, Menos Presencia.
+                </h2>
+                <h3 class="text-xl md:text-2xl text-secondary font-bold uppercase tracking-widest italic opacity-80">
+                    El impacto silente de la tecnificación en la salud del profesional sanitario.
+                </h3>
+                <div class="text-xl md:text-2xl text-on-surface leading-loose font-body font-light text-balance text-left md:text-center mt-12 bg-surface-low p-10 rounded-2xl border border-outline/5 shadow-sm italic text-primary/80">
+                    "La medicina contemporánea vive una contradicción histórica. Mientras la Inteligencia Artificial y la hiper-especialización elevan la exactitud diagnóstica a niveles nunca vistos, el clínico experimenta un alejamiento de su vocación originaria. Este escenario no solo afecta la calidad del cuidado, sino que es el principal motor del agotamiento profesional y el desgaste moral sistémico."
+                </div>
+                <p class="text-lg text-primary font-black uppercase tracking-[0.3em] pt-8">Propugnamos una medicina donde el algoritmo no sustituye la mirada, sino que la libera.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Público Objetivo (Impacto Transversal) -->
+        <section class="min-h-screen flex items-center py-24 bg-primary text-white">
+            <div class="max-w-7xl mx-auto px-6 w-full">
+                <div class="mb-20 text-center reveal">
+                    <span class="text-accent text-[11px] font-black uppercase tracking-[0.4em] mb-4 block">Ecosistema Hospitalario</span>
+                    <h2 class="text-4xl md:text-5xl font-black mb-6 tracking-ultra font-headline">Cuidar al que Cuida: Un Compromiso Institucional.</h2>
+                    <p class="text-white/60 text-lg uppercase font-bold tracking-[0.2em] italic">De la formación residente a la dirección de servicio.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- MIR -->
+                    <div class="p-8 border border-white/10 rounded-xl space-y-6 reveal">
+                        <span class="text-[10px] font-black text-accent tracking-stately">PERFIL 01</span>
+                        <h4 class="text-2xl font-black font-headline">Médicos MIR</h4>
+                        <p class="text-sm text-white/50 leading-relaxed italic">Blindando su vocación desde el inicio frente al choque con la realidad sistémica.</p>
+                    </div>
+                    <!-- Especialistas -->
+                    <div class="p-8 border border-white/10 rounded-xl space-y-6 reveal" style="transition-delay: 0.1s;">
+                        <span class="text-[10px] font-black text-accent tracking-stately">PERFIL 02</span>
+                        <h4 class="text-2xl font-black font-headline">Especialistas</h4>
+                        <p class="text-sm text-white/50 leading-relaxed italic">Proveyendo herramientas de resiliencia diaria para prevenir la fatiga por compasión.</p>
+                    </div>
+                    <!-- Tutores -->
+                    <div class="p-8 border border-white/10 rounded-xl space-y-6 reveal" style="transition-delay: 0.2s;">
+                        <span class="text-[10px] font-black text-accent tracking-stately">PERFIL 03</span>
+                        <h4 class="text-2xl font-black font-headline">Tutores FSE</h4>
+                        <p class="text-sm text-white/50 leading-relaxed italic">Capacitándoles para liderar desde un humanismo que inspire a las nuevas generaciones.</p>
+                    </div>
+                    <!-- Direcciones -->
+                    <div class="p-8 border border-white/10 rounded-xl space-y-6 reveal" style="transition-delay: 0.3s;">
+                        <span class="text-[10px] font-black text-accent tracking-stately">PERFIL 04</span>
+                        <h4 class="text-2xl font-black font-headline">Direcciones</h4>
+                        <p class="text-sm text-white/50 leading-relaxed italic">Facilitando la gestión de equipos basada en la sostenibilidad del talento humano.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Itinerario Académico (Módulos - Accordion) -->
+        <section id="programa" class="min-h-screen flex items-center py-24 bg-surface-low">
+            <div class="max-w-7xl mx-auto px-6 w-full">
+                <div class="mb-20 text-center reveal">
+                    <span class="text-secondary font-black text-[11px] uppercase tracking-[0.5em] mb-4 block font-headline">Itinerario de Excelencia</span>
+                    <h2 class="text-4xl md:text-6xl font-black text-primary tracking-ultra font-headline">Un Recorrido por la Identidad Clínica Moderna.</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+                    <!-- Sidebar Informativo -->
+                    <div class="lg:col-span-4 sticky top-32 reveal">
+                        <p class="text-lg font-bold text-primary mb-6 uppercase tracking-[0.2em] italic">6 Módulos diseñados para la práctica real.</p>
+                        <p class="text-on-surface/50 leading-relaxed text-sm italic border-l border-outline/30 pl-6 mb-8">Estructura el curso como una respuesta por capas a las causas del agotamiento médico y la deshumanización asistencial.</p>
+                        
+                        <div class="bg-white p-6 rounded-xl border border-outline/10 shadow-sm space-y-4">
+                            <div class="flex items-center gap-4">
+                                <span class="bg-secondary/10 p-2 rounded-lg text-secondary material-symbols-outlined text-sm">menu_book</span>
+                                <span class="text-[10px] font-black uppercase tracking-widest text-primary/80">29 ECTS Certificados</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="bg-secondary/10 p-2 rounded-lg text-secondary material-symbols-outlined text-sm">verified</span>
+                                <span class="text-[10px] font-black uppercase tracking-widest text-primary/80">Aval Académico CEU</span>
+                            </div>
+                             <div class="flex items-center gap-4">
+                                <span class="bg-secondary/10 p-2 rounded-lg text-secondary material-symbols-outlined text-sm">psychology</span>
+                                <span class="text-[10px] font-black uppercase tracking-widest text-primary/80">Reflexiones Pre/Post Módulo</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Acordeones con Temario -->
+                    <div class="lg:col-span-8 space-y-4 reveal">
+                        
+                        <!-- Módulo 1 -->
+                        <div class="accordion-item bg-white rounded-xl overflow-hidden border border-outline/5 transition-all shadow-sm">
+                            <button class="w-full px-8 py-8 flex justify-between items-center text-left focus:outline-none" onclick="toggleAccordion(this)">
+                                <div class="flex items-center gap-6">
+                                    <span class="text-[10px] font-black text-outline tracking-stately">01</span>
+                                    <h4 class="text-xl font-bold text-primary font-headline">El retorno a las fuentes. Valores de Medicina</h4>
+                                </div>
+                                <span class="material-symbols-outlined text-secondary accordion-icon transition-transform">expand_more</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="px-6 lg:px-10 pb-8 pt-0">
+                                    <p class="text-on-surface/70 leading-relaxed italic border-l-2 border-secondary/20 pl-6 h-fit py-1 mb-6">
+                                        Redefinir la identidad del médico moderno recuperando el sentido vocacional y la visión integral del Médico Hipocrático.
+                                    </p>
+                                    <div class="bg-surface-low rounded-xl p-6 border border-outline/10">
+                                        <h5 class="text-[10px] font-black uppercase tracking-stately text-secondary mb-4">Programa Académico</h5>
+                                        <ul class="space-y-3">
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Porqué Hipócrates en el S.XXI</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Antropología Médica: De la Biología a la Biografía</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> El Juramento Hipocrático: Vigencia y Actualización</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> La Relación Médico-Paciente como "Amistad Médica"</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> La Excelencia Técnica como Deber Ético</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Módulo 2 -->
+                        <div class="accordion-item bg-white rounded-xl overflow-hidden border border-outline/5 transition-all shadow-sm">
+                            <button class="w-full px-8 py-8 flex justify-between items-center text-left focus:outline-none" onclick="toggleAccordion(this)">
+                                <div class="flex items-center gap-6">
+                                    <span class="text-[10px] font-black text-outline tracking-stately">02</span>
+                                    <h4 class="text-xl font-bold text-primary font-headline">Comunicación y relación clínica</h4>
+                                </div>
+                                <span class="material-symbols-outlined text-secondary accordion-icon transition-transform">expand_more</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="px-6 lg:px-10 pb-8 pt-0">
+                                    <p class="text-on-surface/70 leading-relaxed italic border-l-2 border-secondary/20 pl-6 h-fit py-1 mb-6">
+                                        Entrenar habilidades comunicativas avanzadas para mejorar la adherencia terapéutica y evitar conflictos.
+                                    </p>
+                                    <div class="bg-surface-low rounded-xl p-6 border border-outline/10">
+                                        <h5 class="text-[10px] font-black uppercase tracking-stately text-secondary mb-4">Programa Académico</h5>
+                                        <ul class="space-y-3">
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> La Entrevista Clínica Avanzada</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Protocolos de Comunicación de Malas Noticias</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Comunicación No Verbal y Gestión del Silencio</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> El Paciente "Difícil" y la Gestión de Conflictos</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Toma de Decisiones Compartida (SDM)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Módulo 3 -->
+                        <div class="accordion-item bg-white rounded-xl overflow-hidden border border-outline/5 transition-all shadow-sm">
+                            <button class="w-full px-8 py-8 flex justify-between items-center text-left focus:outline-none" onclick="toggleAccordion(this)">
+                                <div class="flex items-center gap-6">
+                                    <span class="text-[10px] font-black text-outline tracking-stately">03</span>
+                                    <h4 class="text-xl font-bold text-primary font-headline">El final de la vida y el sufrimiento (Acompañamiento)</h4>
+                                </div>
+                                <span class="material-symbols-outlined text-secondary accordion-icon transition-transform">expand_more</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="px-6 lg:px-10 pb-8 pt-0">
+                                    <p class="text-on-surface/70 leading-relaxed italic border-l-2 border-secondary/20 pl-6 h-fit py-1 mb-6">
+                                        Abordar el imperativo de "Consolar Siempre" y el manejo del sufrimiento total.
+                                    </p>
+                                    <div class="bg-surface-low rounded-xl p-6 border border-outline/10">
+                                        <h5 class="text-[10px] font-black uppercase tracking-stately text-secondary mb-4">Programa Académico</h5>
+                                        <ul class="space-y-3">
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Cuidados Paliativos vs. Obstinación Terapéutica</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> El Dolor Total (Total Pain)</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Acompañamiento Espiritual en la Clínica</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Comunicación con la Familia y Gestión del Duelo</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Voluntades Anticipadas y Planificación de Cuidado</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Módulo 4 -->
+                        <div class="accordion-item bg-white rounded-xl overflow-hidden border border-outline/5 transition-all shadow-sm">
+                            <button class="w-full px-8 py-8 flex justify-between items-center text-left focus:outline-none" onclick="toggleAccordion(this)">
+                                <div class="flex items-center gap-6">
+                                    <span class="text-[10px] font-black text-outline tracking-stately">04</span>
+                                    <h4 class="text-xl font-bold text-primary font-headline">Bienestar del profesional médico (cuidar al que cuida)</h4>
+                                </div>
+                                <span class="material-symbols-outlined text-secondary accordion-icon transition-transform">expand_more</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="px-6 lg:px-10 pb-8 pt-0">
+                                    <p class="text-on-surface/70 leading-relaxed italic border-l-2 border-secondary/20 pl-6 h-fit py-1 mb-6">
+                                        Dotar al clínico de estrategias basadas en la evidencia para la prevención del burnout y la fatiga por compasión.
+                                    </p>
+                                    <div class="bg-surface-low rounded-xl p-6 border border-outline/10">
+                                        <h5 class="text-[10px] font-black uppercase tracking-stately text-secondary mb-4">Programa Académico</h5>
+                                        <ul class="space-y-3">
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> El "Sanador Herido": Vulnerabilidad y Límites</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Burnout y Fatiga por Compasión.</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> El Error Médico y las Segundas Víctimas</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Trabajo en Equipo y Liderazgo Humanista</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Resiliencia, Vocación y Sentido.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Módulo 5 -->
+                        <div class="accordion-item bg-white rounded-xl overflow-hidden border border-outline/5 transition-all shadow-sm">
+                            <button class="w-full px-8 py-8 flex justify-between items-center text-left focus:outline-none" onclick="toggleAccordion(this)">
+                                <div class="flex items-center gap-6">
+                                    <span class="text-[10px] font-black text-outline tracking-stately">05</span>
+                                    <h4 class="text-xl font-bold text-primary font-headline">El médico y el algoritmo (Inteligencia artificial y Humanismo)</h4>
+                                </div>
+                                <span class="material-symbols-outlined text-secondary accordion-icon transition-transform">expand_more</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="px-6 lg:px-10 pb-8 pt-0">
+                                    <p class="text-on-surface/70 leading-relaxed italic border-l-2 border-secondary/20 pl-6 h-fit py-1 mb-6">
+                                        Capacitar al clínico para integrar la IA como un "copiloto" que libere tiempo para profundizar en la relación humana.
+                                    </p>
+                                    <div class="bg-surface-low rounded-xl p-6 border border-outline/10">
+                                        <h5 class="text-[10px] font-black uppercase tracking-stately text-secondary mb-4">Programa Académico</h5>
+                                        <ul class="space-y-3">
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> La IA como Aliada del Juramento Hipocrático.</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Recuperar la Mirada: La IA en la Consulta Diaria.</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Precisión Diagnóstica, Incertidumbre y Evidencia</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Bioética Algorítmica y Responsabilidad Moral</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Lo Irreemplazable: El Arte de Curar en la Era Digital.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Módulo 6 -->
+                        <div class="accordion-item bg-white rounded-xl overflow-hidden border border-outline/5 transition-all shadow-sm">
+                            <button class="w-full px-8 py-8 flex justify-between items-center text-left focus:outline-none" onclick="toggleAccordion(this)">
+                                <div class="flex items-center gap-6">
+                                    <span class="text-[10px] font-black text-outline tracking-stately">06</span>
+                                    <h4 class="text-xl font-bold text-primary font-headline">Medicina Narrativa y emociones (Sensibilidad)</h4>
+                                </div>
+                                <span class="material-symbols-outlined text-secondary accordion-icon transition-transform">expand_more</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="px-6 lg:px-10 pb-8 pt-0">
+                                    <p class="text-on-surface/70 leading-relaxed italic border-l-2 border-secondary/20 pl-6 h-fit py-1 mb-6">
+                                        Utilizar las artes y la narrativa para desarrollar la empatía y la capacidad de entender historias complejas.
+                                    </p>
+                                    <div class="bg-surface-low rounded-xl p-6 border border-outline/10">
+                                        <h5 class="text-[10px] font-black uppercase tracking-stately text-secondary mb-4">Programa Académico</h5>
+                                        <ul class="space-y-3">
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Introducción a la Medicina Narrativa</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Patografías: La Enfermedad Contada por el Paciente</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Cinefórum Médico: La Mirada del Otro</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Escritura Reflexiva y el "Diario del Médico"</li>
+                                            <li class="flex items-start gap-3 text-sm text-primary/80"><span class="material-symbols-outlined text-accent text-[18px]">play_arrow</span> Humanidades Médicas: Arte y Literatura</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section: Metodología Lean (Eficacia Formativa) -->
+        <section class="min-h-screen flex items-center py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-24 items-center w-full">
+                <div class="space-y-12 reveal">
+                    <div>
+                        <span class="text-secondary font-black text-[11px] uppercase tracking-[0.6em] mb-4 block">Eficacia Formativa</span>
+                        <h2 class="text-5xl font-black text-primary tracking-ultra font-headline">Metodología Lean: Alto Impacto, Tiempo Optimizado.</h2>
+                    </div>
+                    <p class="text-lg text-on-surface/60 font-body leading-relaxed">Huimos de la teoría estática. Nuestra metodología combina el rigor académico con formatos audiovisuales premium diseñados para integrarse en la saturada agenda del clínico.</p>
+                    
+                    <ul class="space-y-10">
+                        <li class="flex gap-6 group">
+                            <div class="bg-surface-low p-4 h-fit rounded-lg group-hover:bg-secondary group-hover:text-white transition-all shadow-sm">
+                                <span class="material-symbols-outlined">psychology</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-primary mb-2 font-headline">Casos Clínicos Interactivos</h4>
+                                <p class="text-sm text-on-surface/50 leading-relaxed italic">Simuladores ramificados para entrenar la toma de decisiones ético-médicas en entornos clínicos complejos.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-6 group">
+                            <div class="bg-surface-low p-4 h-fit rounded-lg group-hover:bg-secondary group-hover:text-white transition-all shadow-sm">
+                                <span class="material-symbols-outlined">auto_stories</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-primary mb-2 font-headline">Contenidos de Clase Mundial</h4>
+                                <p class="text-sm text-on-surface/50 leading-relaxed italic">Recursos integrados de la Universidad de Stanford y la British Medical Association (BMA).</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-6 group">
+                            <div class="bg-surface-low p-4 h-fit rounded-lg group-hover:bg-secondary group-hover:text-white transition-all shadow-sm">
+                                <span class="material-symbols-outlined">bolt</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-primary mb-2 font-headline">Flexibilidad Sistémica</h4>
+                                <p class="text-sm text-on-surface/50 leading-relaxed italic">Micro-cápsulas de conocimiento de alto impacto académico optimizadas para agendas asistenciales.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="flex flex-col items-center justify-center gap-16 reveal" style="transition-delay: 0.2s;">
+                    <div class="flex flex-col items-center text-center">
+                        <img src="./logos/logo_BMA.png" alt="BMA" class="h-24 md:h-32 w-auto mb-6" onerror="this.onerror=null; this.src='https://placehold.co/300x150/transparent/001e40?text=BMA'">
+                        <span class="text-[10px] font-black text-outline/50 uppercase tracking-[0.3em]">Estándar de Calidad</span>
+                    </div>
+                    
+                    <div class="flex flex-col items-center text-center">
+                        <img src="./logos/logo_stanford.png" alt="Stanford Medicine" class="h-24 md:h-32 w-auto mb-6" onerror="this.onerror=null; this.src='https://placehold.co/300x150/transparent/001e40?text=Stanford'">
+                        <span class="text-[10px] font-black text-outline/50 uppercase tracking-[0.3em]">Referente Académico</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Autoridad Académica (Avales) -->
+        <section id="avales" class="min-h-screen flex items-center py-24 bg-surface-low">
+            <div class="max-w-7xl mx-auto px-6 w-full">
+                <div class="mb-24 text-center reveal">
+                    <span class="text-secondary font-black text-[11px] uppercase tracking-[0.8em] mb-4 block">Legitimidad Académica</span>
+                    <h2 class="text-4xl md:text-6xl font-black text-primary tracking-ultra font-headline">Estructura de Gobernanza y Autoridad.</h2>
+                    <p class="text-lg text-primary/40 font-bold uppercase tracking-[0.2em] mt-6 italic">Un cuadro docente que lidera la medicina española.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-32">
+                    <div class="bg-white p-10 rounded-2xl border border-outline/5 shadow-sm reveal flex flex-col">
+                        <span class="text-[9px] font-black text-outline tracking-widest uppercase mb-4 block">Editor en Jefe</span>
+                        <h4 class="text-2xl font-black text-primary mb-3 font-headline">Dr. Tomás Chivato</h4>
+                        <div class="space-y-2 mt-auto">
+                            <p class="text-xs font-bold text-outline opacity-80 leading-relaxed">Decano Facultad Medicina Universidad CEU San Pablo. Madrid.</p>
+                            <p class="text-[10px] text-outline italic font-semibold">Vicepresidente del Consejo de Decanos de Medicina.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-10 rounded-2xl border border-outline/5 shadow-sm reveal flex flex-col" style="transition-delay: 0.1s;">
+                        <span class="text-[9px] font-black text-outline tracking-widest uppercase mb-4 block">Editor en Jefe</span>
+                        <h4 class="text-2xl font-black text-primary mb-3 font-headline">Dr. Juan Antonio Vargas</h4>
+                        <div class="space-y-2 mt-auto">
+                            <p class="text-xs font-bold text-outline opacity-80 leading-relaxed">Ex Decano de la Facultad de Medicina de la Universidad Autónoma de Madrid.</p>
+                            <p class="text-[10px] text-outline italic font-semibold">Jefe de servicio de Medicina Interna del Hospital Universitario Puerta de Hierro. Majadahonda. Madrid.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-10 rounded-2xl border border-outline/5 shadow-sm reveal flex flex-col" style="transition-delay: 0.2s;">
+                        <span class="text-[9px] font-black text-outline tracking-widest uppercase mb-4 block">Editor en Jefe</span>
+                        <h4 class="text-2xl font-black text-primary mb-3 font-headline">Dr. Eduardo de Teresa</h4>
+                        <div class="space-y-2 mt-auto">
+                            <p class="text-xs font-bold text-outline opacity-80 leading-relaxed">Catedrático, Director de la Catedra de Terapias Avanzadas en Cardiología. Universidad de Málaga.</p>
+                            <p class="text-[10px] text-outline italic font-semibold">Profesor emérito. Facultad de Medicina. Universidad de Málaga. Ex presidente de la Sociedad Española de Cardiología.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-16 gap-y-12 border-t border-outline/10 pt-20">
+                    <div class="reveal">
+                        <h5 class="text-lg font-bold text-primary mb-2 font-headline">Dr. Antonio Pilas Mesa</h5>
+                        <p class="text-xs text-outline/80 leading-relaxed">Profesor Titular de Historia y Pensamiento. Facultad de Humanidades y Ciencias de la Comunicación. Universidad CEU San Pablo. Madrid.</p>
+                    </div>
+                    
+                    <div class="reveal">
+                        <h5 class="text-lg font-bold text-primary mb-2 font-headline">Dr. Arcadi Gual</h5>
+                        <p class="text-xs text-outline/80 leading-relaxed">Catedrático de Fisiología de la Universidad de Barcelona, Director de SEAFORMEC. Rector de la Universitat Abat Oliba CEU. Barcelona.</p>
+                    </div>
+                    
+                    <div class="reveal">
+                        <h5 class="text-lg font-bold text-primary mb-2 font-headline">Dr. Pere Gascón</h5>
+                        <p class="text-[11px] text-outline/80 leading-relaxed">Catedrático, director de la cátedra CELLEX de Oncología y del Conocimiento Multidisciplinar. Ex jefe del Servicio de Hematología y Oncología en la Facultad de Medicina del Estado de New Jersey. USA. Ex jefe del Servicio de Oncología Médica y Coordinador Científico del Instituto Clínico de Enfermedades Hemato-Oncológicas del Hospital Clínic de Barcelona.</p>
+                    </div>
+                    
+                    <div class="reveal">
+                        <h5 class="text-lg font-bold text-primary mb-2 font-headline">Dra. Pilar López</h5>
+                        <p class="text-xs text-outline/80 leading-relaxed">Catedrática de Psiquiatría. Facultad de Medicina. Universidad Autónoma de Madrid. Decana de la Universidad Autónoma de Madrid.</p>
+                    </div>
+                    
+                    <div class="reveal">
+                        <h5 class="text-lg font-bold text-primary mb-2 font-headline">Dr. Javier Segovia</h5>
+                        <p class="text-xs text-outline/80 leading-relaxed">Catedrático de Cardiología. Facultad de Medicina. Universidad Autónoma de Madrid. Jefe del servicio de Cardiología. Hospital Universitario Puerta de Hierro. Majadahonda. Madrid.</p>
+                    </div>
+                    
+                    <div class="reveal">
+                        <h5 class="text-lg font-bold text-primary mb-2 font-headline">Dr. Julio Mayol</h5>
+                        <p class="text-xs text-outline/80 leading-relaxed">Catedrático de Cirugía. Universidad Complutense de Madrid. Director del Instituto de investigación Sanitaria Hospital Clínico San Carlos. Madrid.</p>
+                    </div>
+                    
+                    <div class="reveal">
+                        <h5 class="text-lg font-bold text-primary mb-2 font-headline">Dr. José María de la Torre</h5>
+                        <p class="text-xs text-outline/80 leading-relaxed">Ex vicepresidente de la Sociedad Española de Cardiología. Jefe de Cardiología de Hospital Universitario Marqués de Valdecilla. Santander.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-32 reveal flex flex-col items-center border-t border-outline/10 pt-20">
+                    <h3 class="text-sm font-black text-secondary uppercase tracking-[0.4em] mb-10 text-center font-headline">Con el aval de:</h3>
+                    <div class="flex flex-wrap justify-center items-center gap-16 md:gap-24">
+                        <img src="./logos/logo_CEU.jpeg" alt="CEU" class="h-24 md:h-32 w-auto" onerror="this.onerror=null; this.src='https://placehold.co/300x150/transparent/001e40?text=CEU'">
+                        <img src="./logos/logo_seom.png" alt="SEOM" class="h-20 md:h-28 w-auto" onerror="this.onerror=null; this.src='https://placehold.co/300x150/transparent/001e40?text=SEOM'">
+                        <img src="./logos/logo_semi.png" alt="SEMI" class="h-16 md:h-20 w-auto" onerror="this.onerror=null; this.src='https://placehold.co/300x150/transparent/001e40?text=SEMI'">
+                        <img src="./logos/logo_semfyc.png" alt="semFYC" class="h-16 md:h-20 w-auto" onerror="this.onerror=null; this.src='https://placehold.co/300x150/transparent/001e40?text=semFYC'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: ALIANZA MULTIESPONSOR (REVISADA) -->
+        <section id="alianza" class="min-h-screen flex items-center py-24 bg-surface-lowest border-y border-outline/10">
+            <div class="max-w-7xl mx-auto px-6 w-full">
+                <div class="mb-20 text-center reveal">
+                    <h2 class="text-primary text-[11px] font-black uppercase tracking-[0.4em] mb-4 block font-headline">ALIANZA ESTRATÉGICA</h2>
+                    <h3 class="text-4xl md:text-5xl font-black text-primary mb-6 tracking-ultra font-headline">Alianza Institucional por el Humanismo.</h3>
+                    <p class="text-on-surface/60 text-lg max-w-3xl mx-auto font-body leading-relaxed">
+                        Un modelo de financiación transparente y concurrente. Invitamos a instituciones líderes a formar parte de un selecto grupo de mecenas para becar a la próxima generación de médicos humanistas.
+                    </p>
+                </div>
+                
+                <!-- Tarjetas reordenadas con PALETA PASTEL y textos adaptados para contraste -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                    
+                    <!-- Tarjeta PLATINO (Izquierda) - Azul Hielo Pastel -->
+                    <div class="bg-platinoPastel rounded-2xl p-8 shadow-xl relative reveal text-primary border border-blue-200 transition-all hover:-translate-y-2 hover:shadow-2xl" style="transition-delay: 0.1s;">
+                        <!-- Badge superior -->
+                        <div class="absolute top-0 right-0 bg-primary/10 text-primary text-[10px] font-black px-4 py-1.5 rounded-bl-lg rounded-tr-xl uppercase tracking-widest">
+                            Mecenas Principal
+                        </div>
+                        
+                        <h3 class="text-3xl font-black mb-2 font-headline text-primary mt-2">PLATINO</h3>
+                        <div class="text-sm font-bold uppercase tracking-widest mb-2 font-headline text-secondary">20 Becas</div>
+                        <div class="text-4xl font-black mb-6 font-headline text-primary border-b border-primary/10 pb-6">
+                            60.000 € <span class="text-sm font-normal opacity-70">/ pack</span>
+                        </div>
+                        
+                        <ul class="space-y-6 text-sm font-body mb-2">
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-secondary text-xl">domain_verification</span>
+                                <span class="leading-relaxed text-primary/80"><strong>Impacto Operativo:</strong> Financia de forma preferente un Nodo de Excelencia Clínica para una comunidad autónoma o red de hospitales de referencia completa.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-secondary text-xl">star</span>
+                                <span class="leading-relaxed text-primary/80"><strong>Retorno Institucional:</strong> Posicionamiento como Mecenas Principal con presencia de marca destacada en la URL visual, memoria académica e informes anuales.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Tarjeta ORO (Centro) - Arena / Oro Pastel -->
+                    <div class="bg-oroPastel rounded-2xl p-8 shadow-lg relative reveal text-primary border border-amber-200 transition-all hover:-translate-y-2 hover:shadow-xl" style="transition-delay: 0.2s;">
+                        <div class="absolute top-0 right-0 bg-primary/10 text-primary text-[10px] font-black px-4 py-1.5 rounded-bl-lg rounded-tr-xl uppercase tracking-widest">
+                            Patrocinador
+                        </div>
+                        
+                        <h3 class="text-3xl font-black mb-2 font-headline text-primary mt-2">ORO</h3>
+                        <div class="text-sm font-bold uppercase tracking-widest mb-2 font-headline text-secondary">10 Becas</div>
+                        <div class="text-4xl font-black mb-6 font-headline text-primary border-b border-primary/10 pb-6">
+                            30.000 € <span class="text-sm font-normal opacity-70">/ pack</span>
+                        </div>
+                        
+                        <ul class="space-y-6 text-sm font-body mb-2">
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-secondary text-xl">school</span>
+                                <span class="leading-relaxed text-primary/80"><strong>Impacto Operativo:</strong> Financia el Programa de Excelencia para perfiles MIR y jóvenes especialistas de alto potencial (seleccionados por el comité científico independiente).</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-secondary text-xl">campaign</span>
+                                <span class="leading-relaxed text-primary/80"><strong>Retorno Institucional:</strong> Co-patrocinador Destacado con logotipo visible en la landing page, materiales digitales de difusión y área de descarga.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Tarjeta PLATA (Derecha) - Gris / Plata Pastel -->
+                    <div class="bg-plataPastel rounded-2xl p-8 shadow-md relative reveal text-primary border border-gray-200 transition-all hover:-translate-y-2 hover:shadow-lg" style="transition-delay: 0.3s;">
+                        <div class="absolute top-0 right-0 bg-primary/10 text-primary text-[10px] font-black px-4 py-1.5 rounded-bl-lg rounded-tr-xl uppercase tracking-widest">
+                            Colaborador
+                        </div>
+                        
+                        <h3 class="text-3xl font-black mb-2 font-headline text-primary mt-2">PLATA</h3>
+                        <div class="text-sm font-bold uppercase tracking-widest mb-2 font-headline text-secondary">5 Becas</div>
+                        <div class="text-4xl font-black mb-6 font-headline text-primary border-b border-primary/10 pb-6">
+                            15.000 € <span class="text-sm font-normal opacity-70">/ pack</span>
+                        </div>
+                        
+                        <ul class="space-y-6 text-sm font-body mb-2">
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-secondary text-xl">group</span>
+                                <span class="leading-relaxed text-primary/80"><strong>Impacto Operativo:</strong> Cuota de Mecenazgo Científico Independiente para sufragar el acceso al posgrado oficial (29 créditos ECTS) de 5 clínicos clave.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-secondary text-xl">handshake</span>
+                                <span class="leading-relaxed text-primary/80"><strong>Retorno Institucional:</strong> Inclusión en el bloque general de Entidades Colaboradoras en la plataforma digital, landing page y créditos de la memoria.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+                
+                <div class="mt-12 bg-surface-low p-8 rounded-xl border border-outline/10 text-center max-w-4xl mx-auto reveal">
+                    <div class="flex items-center justify-center gap-3 mb-4">
+                        <span class="material-symbols-outlined text-secondary">gavel</span>
+                        <h4 class="text-lg font-bold text-primary uppercase tracking-widest font-headline">Blindaje Compliance (Unrestricted Grant)</h4>
+                    </div>
+                    <p class="text-sm text-on-surface/70 leading-relaxed font-body">
+                        Nuestro modelo concurrente limita la participación máxima de cualquier entidad al <strong>20% del total</strong> del programa. Esto garantiza ante auditorías internas y externas la <strong>independencia científica absoluta</strong> del proyecto, asegurando que ninguna institución ejerce control exclusivo sobre los contenidos avalados por la Universidad CEU San Pablo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Efecto Hygeia -->
+        <section class="min-h-screen flex items-center py-24 hero-gradient reveal relative overflow-hidden border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-6 relative z-10 w-full grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                
+                <div class="flex flex-col items-start text-left">
+                    <h2 class="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-tight tracking-ultra italic mb-8 font-headline">
+                        Efecto <br class="hidden lg:block"><span class="text-accent">Hygeia</span>
+                    </h2>
+                    
+                    <p class="max-w-xl text-2xl md:text-3xl font-light text-white/90 leading-snug text-balance italic mb-12">
+                        Buscamos una alianza estratégica por la sostenibilidad del talento médico y la excelencia de la atención humana.
+                    </p>
+                    
+                    <div class="flex flex-col items-start gap-10">
+                        <div class="flex flex-wrap gap-x-6 gap-y-3 text-[10px] font-black uppercase tracking-stately text-white/60 mt-2">
+                            <div class="flex items-center gap-2 whitespace-nowrap">
+                                <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                                Alto Impacto Social
+                            </div>
+                            <div class="flex items-center gap-2 whitespace-nowrap">
+                                <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                                Proyecto Escalable
+                            </div>
+                            <div class="flex items-center gap-2 whitespace-nowrap">
+                                <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                                Mecenazgo Institucional
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center gap-12 md:gap-16 mt-16 lg:mt-0">
+                    <img src="./logos/logo_hygeia.png" alt="Hygeia Hub" class="h-64 md:h-80 lg:h-[26rem] w-auto drop-shadow-2xl hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x150/transparent/ffffff?text=Hygeia'">
+                    <img src="./logos/logo_MHI.png" alt="Movimiento Hipocrático" class="h-28 md:h-36 lg:h-48 w-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x150/transparent/ffffff?text=MHI'">
+                </div>
+            </div>
+        </section>    
+    </main>
+
+    <footer class="py-8 bg-surface text-primary border-t border-outline/10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="space-y-2 text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start gap-4 mb-2">
+                    <img src="./logos/logo_hygeia.png" alt="Hygeia" class="h-16 md:h-20 w-auto" onerror="this.onerror=null; this.src='https://placehold.co/400x150/transparent/001e40?text=Hygeia'">
+                </div>
+                <p class="text-[9px] font-black uppercase tracking-[0.4em] text-outline leading-loose">
+                    © 2026 Madrid — Barcelona <br>
+                    Hygeia Learning Hub & Movimiento Hipocrático
+                </p>
+            </div>
+            
+            <div class="flex flex-col items-center text-center gap-3">
+                <div class="flex items-center gap-4">
+                    <img src="./logos/logo_MHI.png" alt="MHI" class="h-16 md:h-20 w-auto" onerror="this.onerror=null; this.src='https://placehold.co/400x150/transparent/001e40?text=MHI'">
+                </div>
+                <p class="text-[8px] font-bold uppercase tracking-[0.2em] text-outline">
+                    Para contacto Institucional: <br>
+                    <a href="mailto:dfernandez@hygeia.network" class="text-primary hover:text-secondary mt-1 block underline lowercase">dfernandez@hygeia.network</a>
+                </p>
+            </div>
+
+            <div class="flex gap-10 text-[10px] font-black uppercase tracking-stately text-primary/60">
+                <button onclick="openModal('modal-aviso')" class="hover:text-secondary transition-colors cursor-pointer uppercase">Aviso Legal</button>
+                <button onclick="openModal('modal-privacidad')" class="hover:text-secondary transition-colors cursor-pointer uppercase">Privacidad</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modales (Aviso Legal y Privacidad) -->
+    <div id="modal-aviso" class="modal fixed inset-0 z-[100] flex items-center justify-center">
+        <div class="absolute inset-0 bg-primary/90 backdrop-blur-sm cursor-pointer" onclick="closeModal('modal-aviso')"></div>
+        <div class="bg-surface relative z-10 w-full max-w-3xl max-h-[85vh] rounded-2xl shadow-2xl flex flex-col mx-4 overflow-hidden border border-outline/20">
+            <div class="flex justify-between items-center p-6 border-b border-outline/10 bg-white">
+                <h2 class="text-xl font-bold text-primary font-headline">Aviso Legal</h2>
+                <button onclick="closeModal('modal-aviso')" class="text-outline hover:text-secondary transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-8 overflow-y-auto font-body text-sm text-on-surface/80 space-y-6">
+                <div class="prose prose-sm max-w-none prose-headings:text-primary prose-a:text-secondary">
+                    <p class="font-bold text-primary">Información General</p>
+                    <p>En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico, a continuación se reflejan los siguientes datos: la empresa titular de dominio web es Hygeia Learning Hub (en adelante Hygeia), con domicilio a estos efectos en Madrid y Barcelona. Correo electrónico de contacto del sitio web: institucional@hygeiahub.org.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-privacidad" class="modal fixed inset-0 z-[100] flex items-center justify-center">
+        <div class="absolute inset-0 bg-primary/90 backdrop-blur-sm cursor-pointer" onclick="closeModal('modal-privacidad')"></div>
+        <div class="bg-surface relative z-10 w-full max-w-3xl max-h-[85vh] rounded-2xl shadow-2xl flex flex-col mx-4 overflow-hidden border border-outline/20">
+            <div class="flex justify-between items-center p-6 border-b border-outline/10 bg-white">
+                <h2 class="text-xl font-bold text-primary font-headline">Política de Privacidad</h2>
+                <button onclick="closeModal('modal-privacidad')" class="text-outline hover:text-secondary transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-8 overflow-y-auto font-body text-sm text-on-surface/80 space-y-6">
+                <div class="prose prose-sm max-w-none prose-headings:text-primary prose-a:text-secondary">
+                    <p class="font-bold text-primary">Protección de Datos Personales</p>
+                    <p>En cumplimiento de lo establecido en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo (RGPD), Hygeia le informa de que los datos personales que nos proporcione serán tratados con la máxima confidencialidad e integrados en una actividad de tratamiento de la que es responsable Hygeia Learning Hub para la gestión de las becas y la alianza institucional.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth Reveal Intersection Observer
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Accordion Logic
+        function toggleAccordion(button) {
+            const item = button.parentElement;
+            const content = item.querySelector('.accordion-content');
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.accordion-item').forEach(otherItem => {
+                otherItem.classList.remove('active');
+                otherItem.querySelector('.accordion-content').style.maxHeight = null;
+            });
+            if (!isActive) {
+                item.classList.add('active');
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+
+        // Modal Logic
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('open');
+            document.body.classList.add('modal-active');
+        }
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('open');
+            document.body.classList.remove('modal-active');
+        }
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                document.querySelectorAll('.modal.open').forEach(modal => closeModal(modal.id));
+            }
+        });
+
+        // Header Scroll Toggle
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('glass-nav');
+                nav.classList.remove('bg-transparent');
+            }
+        });
+    </script>
+    
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+    <style>
+      :root {
+        --chat--color--primary: #001e40;
+        --chat--color--primary-shade-50: #003366; 
+        --chat--color--primary--shade-100: #004080; 
+        --chat--color--secondary: #00668a;
+        --chat--color-secondary-shade-50: #0081ae; 
+        --chat--color-white: #ffffff;
+        --chat--color-light: #f7f9fb; 
+        --chat--color-dark: #191c1e; 
+        --chat--toggle--background: #001e40;
+        --chat--toggle--color: #ffffff;
+      }
+      .chat-window {
+        box-shadow: 0 10px 25px rgba(0, 30, 64, 0.15) !important;
+        font-family: 'Inter', sans-serif;
+        z-index: 999999 !important;
+      }
+      /* Asegurar que el botón de apertura (burbuja) no quede oculto bajo el footer */
+      .chat-toggle {
+        z-index: 999999 !important;
+      }
+    </style>
+    <script type="module">
+      import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+      
+      try {
+          createChat({
+            webhookUrl: 'https://n8n.asklepiosdat.com/webhook/7494f43e-7834-4bd6-8c6c-874396239af2/chat',
+            initialMessages: [
+                '¡Hola! Soy el Asesor Académico de Hygeia Learning Hub.',
+                '¿Puedo ayudarle a explorar el modelo Unrestricted Grant y los Tiers de patrocinio para su institución?'
+            ],
+            i18n: {
+                en: {
+                    title: 'Hygeia Learning Hub',
+                    subtitle: 'Alianza Institucional Multiesponsor',
+                    getStarted: 'Nueva consulta',
+                    chatInput: { placeholder: 'Escriba su consulta aquí...' }
+                }
+            }
+          });
+      } catch (error) {
+          console.error("Error al cargar el asistente de IA Hygeia:", error);
+      }
+    </script>
+</body>
+</html>
